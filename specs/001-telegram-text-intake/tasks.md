@@ -39,7 +39,7 @@ shared across stories; Polish is cross-cutting.
 the type checker runs, the test runner runs, and the directory skeleton matches
 `plan.md`.
 
-- [ ] T001 Initialise pnpm + Node 20 project at repository root: create
+- [X] T001 Initialise pnpm + Node 20 project at repository root: create
   `package.json` (name `khapai`, `"type": "module"`, `engines.node >=20`),
   `.nvmrc` containing `20`, scripts `dev` (tsx watch src/app/server.ts),
   `build` (tsup), `start` (node dist/server.js), `lint`, `typecheck`, `test`,
@@ -48,29 +48,29 @@ the type checker runs, the test runner runs, and the directory skeleton matches
   `tsx`, `tsup`, `vitest`, `@vitest/coverage-v8`, `pino-pretty`, `eslint@^9`,
   `@typescript-eslint/parser`, `@typescript-eslint/eslint-plugin`,
   `eslint-config-prettier`, `prettier`, `@types/node`, `@types/better-sqlite3`.
-- [ ] T002 [P] Create strict-mode `tsconfig.json` at repository root: target
+- [X] T002 [P] Create strict-mode `tsconfig.json` at repository root: target
   `ES2022`, module `NodeNext`, `moduleResolution NodeNext`, `strict: true`,
   `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`,
   `verbatimModuleSyntax: true`, `rootDir: src`, `outDir: dist`,
   `types: ["node"]`.
-- [ ] T003 [P] Create `vitest.config.ts` at repository root: environment
+- [X] T003 [P] Create `vitest.config.ts` at repository root: environment
   `node`, `include: ["tests/**/*.test.ts"]`, coverage provider `v8`, no
   globals.
-- [ ] T004 [P] Create ESLint flat config at `eslint.config.js`:
+- [X] T004 [P] Create ESLint flat config at `eslint.config.js`:
   `typescript-eslint` recommended + strict + stylistic configs;
   `eslint-config-prettier` mute; ignore `dist/`, `node_modules/`, `coverage/`.
-- [ ] T005 [P] Create `.prettierrc` at repository root: `printWidth: 100`,
+- [X] T005 [P] Create `.prettierrc` at repository root: `printWidth: 100`,
   `semi: true`, `singleQuote: false`, `trailingComma: "all"`.
-- [ ] T006 [P] Create `.env.example` at repository root with required +
+- [X] T006 [P] Create `.env.example` at repository root with required +
   optional vars per `specs/001-telegram-text-intake/quickstart.md`
   ("One-time setup" section), with placeholder values and inline comments
   marking optional ones.
-- [ ] T007 [P] Create the `src/` and `tests/` directory skeleton matching
+- [X] T007 [P] Create the `src/` and `tests/` directory skeleton matching
   `plan.md` Project Structure: empty subdirectories with `.gitkeep`
   placeholders so the layout is committed before any code exists
   (`src/app/`, `src/channels/telegram/`, `src/core/{assistant,ai,input,plugins,mcp,storage/{migrations,repositories},logging}/`,
   `src/shared/{errors,validation,types}/`, `tests/{unit,integration,contract}/`).
-- [ ] T008 Run `pnpm install` (depends on T001) to materialise `node_modules`
+- [X] T008 Run `pnpm install` (depends on T001) to materialise `node_modules`
   and create `pnpm-lock.yaml`; commit lock file.
 
 **Checkpoint**: `pnpm typecheck` succeeds on an empty `src/`; `pnpm test`
@@ -90,32 +90,32 @@ all are blocked-by for every story.
 
 ### Shared types and errors
 
-- [ ] T009 [P] Implement `src/shared/errors/error-codes.ts`: export the
+- [X] T009 [P] Implement `src/shared/errors/error-codes.ts`: export the
   `AppErrorCode` string union exactly as defined in
   `.specify/memory/constitution.md` ("Error Taxonomy"). No extras, no
   shortcuts.
-- [ ] T010 [P] Implement `src/shared/errors/app-error.ts`: class `AppError
+- [X] T010 [P] Implement `src/shared/errors/app-error.ts`: class `AppError
   extends Error` with `readonly errorCode: AppErrorCode`,
   `readonly userMessage: string`, and optional `cause: unknown`.
-- [ ] T011 [P] Implement `src/shared/types/result.ts`: tagged
+- [X] T011 [P] Implement `src/shared/types/result.ts`: tagged
   `Result<T, E>` union (`{ kind: "ok"; value: T }` |
   `{ kind: "err"; error: E }`) with `ok()` / `err()` helpers.
-- [ ] T012 [P] Implement `src/shared/types/user.ts`: domain `User` type
+- [X] T012 [P] Implement `src/shared/types/user.ts`: domain `User` type
   exactly per `data-model.md` `User` entity (id, telegramUserId,
   firstSeenAt, lastSeenAt, timezone, languageHint).
-- [ ] T013 [P] Implement `src/shared/validation/common-schemas.ts`: Zod
+- [X] T013 [P] Implement `src/shared/validation/common-schemas.ts`: Zod
   schemas `UuidSchema` (uuid v4), `IsoDateSchema` (ISO-8601 string),
   `TimezoneSchema` (string with default `"Europe/Belgrade"`),
   `LanguageHintSchema` (`z.enum(["ru", "en"]).optional()`).
 
 ### Config and logging
 
-- [ ] T014 Implement `src/app/config.ts`: Zod schema for every env var listed
+- [X] T014 Implement `src/app/config.ts`: Zod schema for every env var listed
   in `.env.example`; load with Node's `--env-file` (no `dotenv`); on
   validation failure write a structured `fatal` log line listing all issues
   and call `process.exit(1)` (fail-fast per Principle VII). Export a
   `Config` type for downstream consumers.
-- [ ] T015 Implement `src/core/logging/logger.ts`: Pino instance configured
+- [X] T015 Implement `src/core/logging/logger.ts`: Pino instance configured
   from `Config`; `redact` paths for `*.body`, `*.text`, `*.userMessage`,
   `*.apiKey`, `*.token`, `*.secret`, `*.password`, `*.transcription`;
   `pino-pretty` transport only when `NODE_ENV !== "production"`. Export
@@ -123,15 +123,15 @@ all are blocked-by for every story.
 
 ### Storage layer
 
-- [ ] T016 Implement `src/core/storage/database.ts`: factory
+- [X] T016 Implement `src/core/storage/database.ts`: factory
   `createDatabase(config, logger)` that opens a `better-sqlite3` connection
   from `DATABASE_URL`, sets `PRAGMA journal_mode = WAL`, runs pending
   migrations using the in-house runner from `research.md` §12 (records
   applied versions in a `__migrations` table).
-- [ ] T017 [P] Author `src/core/storage/migrations/001_users.sql`: DDL
+- [X] T017 [P] Author `src/core/storage/migrations/001_users.sql`: DDL
   exactly matching `data-model.md` `users` table (columns + check
   constraints + index on `telegram_user_id`).
-- [ ] T018 Implement `src/core/storage/repositories/users.repository.ts`:
+- [X] T018 Implement `src/core/storage/repositories/users.repository.ts`:
   interface `UsersRepository` with `upsertByTelegramUserId(input): User`,
   `getById(id): User | null`,
   `updateLastSeenAndLanguageHint(id, lastSeenAt, languageHint): void`.
@@ -140,18 +140,18 @@ all are blocked-by for every story.
 
 ### Input normalization
 
-- [ ] T019 [P] Implement
+- [X] T019 [P] Implement
   `src/core/input/normalized-input.schema.ts`: Zod schema and inferred
   `NormalizedUserInput` type exactly per
   `contracts/normalized-input.contract.md` (`TranscriptionSchema`,
   `NormalizedUserInputSchema` with the cross-field refine).
-- [ ] T020 [P] Implement `src/core/input/input.types.ts`: re-export
+- [X] T020 [P] Implement `src/core/input/input.types.ts`: re-export
   `NormalizedUserInput` and helper aliases consumed by adapter and
   assistant core.
-- [ ] T021 [P] Implement `src/core/ai/language-detect.ts`: function
+- [X] T021 [P] Implement `src/core/ai/language-detect.ts`: function
   `detectLanguage(text: string): "ru" | "en" | "other"` per `research.md`
   §6 (Cyrillic ratio over first 200 chars, threshold 0.30).
-- [ ] T022 Implement `src/core/input/input-normalizer.ts`: function
+- [X] T022 Implement `src/core/input/input-normalizer.ts`: function
   `normalizeText(args)` taking `{ rawText, userId, telegramChatId,
   telegramMessageId }`, returning either `NormalizedUserInput`
   (`inputType: "text"`) or an explicit rejection reason (`"empty"` |
@@ -160,32 +160,32 @@ all are blocked-by for every story.
 
 ### Plugin scaffolding (registered empty in this feature)
 
-- [ ] T023 [P] Implement `src/core/plugins/plugin.interface.ts`:
+- [X] T023 [P] Implement `src/core/plugins/plugin.interface.ts`:
   `AssistantPlugin<TInput, TResult>` and `PluginExecutionContext`
   interfaces exactly per `contracts/plugin.contract.md`.
-- [ ] T024 [P] Implement `src/core/plugins/plugin.registry.ts`:
+- [X] T024 [P] Implement `src/core/plugins/plugin.registry.ts`:
   `PluginRegistry` with `register`, `get`, `list`. Enforce naming regex
   `^khapai_[a-z0-9]+_[a-z0-9]+_[a-z0-9_]+$` on register; throw
   `AppError(VALIDATION_ERROR)` on duplicate `toolName` or naming
   violation.
-- [ ] T025 [P] Implement `src/core/plugins/plugin-runner.ts`: `PluginRunner`
+- [X] T025 [P] Implement `src/core/plugins/plugin-runner.ts`: `PluginRunner`
   per `contracts/plugin.contract.md` (lookup, schema validation,
   confirmation gate, execute + wrap thrown errors). Unused at runtime in
   this feature, but tested at unit level (see T044).
 
 ### MCP stub (interface only)
 
-- [ ] T026 [P] Implement `src/core/mcp/mcp-client.interface.ts`:
+- [X] T026 [P] Implement `src/core/mcp/mcp-client.interface.ts`:
   `McpClient` interface (`listTools()`, `callTool(name, input)`) exactly
   per constitution `McpClient`.
-- [ ] T027 [P] Implement `src/core/mcp/n8n-mcp.client.ts`: `N8nMcpClient`
+- [X] T027 [P] Implement `src/core/mcp/n8n-mcp.client.ts`: `N8nMcpClient`
   class implementing `McpClient`; every method throws
   `AppError(N8N_MCP_UNAVAILABLE, "MCP client not configured in
   001-telegram-text-intake")`. Loud failure on accidental use.
 
 ### AI service
 
-- [ ] T028 [P] Implement `src/core/ai/openai.client.ts`: factory
+- [X] T028 [P] Implement `src/core/ai/openai.client.ts`: factory
   `createOpenAiClient(config)` returning a typed wrapper around the OpenAI
   SDK with API key, default model from `OPENAI_CHAT_MODEL`, and a
   centralised request timeout from `OPENAI_REQUEST_TIMEOUT_MS` (default
@@ -193,10 +193,10 @@ all are blocked-by for every story.
   defines the **slow-fail** budget per `spec.md` SC-003a (slow-fail
   reply target = timeout + 5 s processing budget; default total 30 s).
   See `research.md` §14 for rationale.
-- [ ] T029 [P] Implement `src/core/ai/chat-response.schema.ts`: Zod schema
+- [X] T029 [P] Implement `src/core/ai/chat-response.schema.ts`: Zod schema
   validating the OpenAI chat-completion response subset KhapAI uses
   (`choices[0].message.content: string`, `model: string`).
-- [ ] T030 Implement `src/core/ai/openai.service.ts`: function
+- [X] T030 Implement `src/core/ai/openai.service.ts`: function
   `chat({ systemPrompt, userText, languageHint })` →
   `Promise<{ text: string; modelUsed: string }>`. Validates response via
   T029; maps SDK errors per `spec.md` SC-003 / SC-003a split:
@@ -211,16 +211,16 @@ all are blocked-by for every story.
 
 ### Assistant core
 
-- [ ] T031 [P] Implement `src/core/assistant/system-prompt.ts`: function
+- [X] T031 [P] Implement `src/core/assistant/system-prompt.ts`: function
   `buildSystemPrompt({ languageHint, timezone })` returning a short system
   message that instructs the model to reply concisely in the user's
   language and to refuse off-mission requests politely.
-- [ ] T032 [P] Implement `src/core/assistant/user-messages.ts`: a typed
+- [X] T032 [P] Implement `src/core/assistant/user-messages.ts`: a typed
   catalogue of user-facing strings per `contracts/assistant-core.contract.md`
   error-code table, with RU and EN variants; function
   `getUserMessage(errorCode, lang): string` with RU as default fallback.
   Also includes the unsupported-input-type message (used by US3).
-- [ ] T033 Implement `src/core/assistant/assistant.types.ts` and
+- [X] T033 Implement `src/core/assistant/assistant.types.ts` and
   `src/core/assistant/assistant.service.ts`: type `AssistantReplyResult`
   exactly per contract; class `AssistantService` implementing
   `AssistantCore.handleInput(input)`. Flow: build messages via T031, call
@@ -246,30 +246,30 @@ is the entire user-visible MVP.
 
 ### Tests for User Story 1
 
-- [ ] T034 [P] [US1] Unit test `tests/unit/config.test.ts`: missing
+- [X] T034 [P] [US1] Unit test `tests/unit/config.test.ts`: missing
   `TELEGRAM_BOT_TOKEN` → fatal log + process exit code reported; valid env
   → parsed `Config` object with defaults applied.
-- [ ] T035 [P] [US1] Unit test `tests/unit/input-normalizer.test.ts`: happy
+- [X] T035 [P] [US1] Unit test `tests/unit/input-normalizer.test.ts`: happy
   text path; trim drops surrounding whitespace; empty after trim →
   `"empty"` rejection; >4000 chars → `"too-long"`; metadata carries
   Telegram identifiers.
-- [ ] T036 [P] [US1] Unit test `tests/unit/language-detect.test.ts`:
+- [X] T036 [P] [US1] Unit test `tests/unit/language-detect.test.ts`:
   Cyrillic-heavy string → `"ru"`; ASCII-heavy → `"en"`; mixed below
   threshold → `"en"`; short emoji-only → `"other"`.
-- [ ] T037 [P] [US1] Unit test `tests/unit/users-repository.test.ts`
+- [X] T037 [P] [US1] Unit test `tests/unit/users-repository.test.ts`
   (against a temp SQLite file): first call to `upsertByTelegramUserId`
   inserts; second call with the same Telegram user ID returns the same
   `User.id`; `updateLastSeenAndLanguageHint` mutates the right row.
-- [ ] T038 [P] [US1] Contract test
+- [X] T038 [P] [US1] Contract test
   `tests/contract/normalized-input.contract.test.ts`: every accepted
   example in `contracts/normalized-input.contract.md` parses; every
   rejected example fails parse with a Zod issue on the documented path.
-- [ ] T039 [P] [US1] Contract test
+- [X] T039 [P] [US1] Contract test
   `tests/contract/assistant-core.contract.test.ts`: with a mocked
   `OpenAiService` returning `{ text: "ok", modelUsed: "gpt-4o-mini" }`,
   `assistant.handleInput` returns `kind: "ok"` with matching
   `replyLanguage`.
-- [ ] T040 [P] [US1] Integration test
+- [X] T040 [P] [US1] Integration test
   `tests/integration/telegram-flow.test.ts`: fake Telegraf `Bot` +
   mocked `OpenAiService`; simulate a text update from a new user → assert
   one reply was sent to the right chat with non-empty text and that the
@@ -277,13 +277,13 @@ is the entire user-visible MVP.
 
 ### Implementation for User Story 1
 
-- [ ] T041 [US1] Implement `src/channels/telegram/telegram.types.ts`:
+- [X] T041 [US1] Implement `src/channels/telegram/telegram.types.ts`:
   internal types for the Telegram handler boundary (chat IDs, message
   IDs, handler dependency bundle).
-- [ ] T042 [US1] Implement `src/channels/telegram/telegram.bot.ts`:
+- [X] T042 [US1] Implement `src/channels/telegram/telegram.bot.ts`:
   factory `createTelegramBot(config)` returning a configured Telegraf
   instance (no handlers registered here — handlers attached by adapter).
-- [ ] T043 [US1] Implement `src/channels/telegram/reply-sender.ts`:
+- [X] T043 [US1] Implement `src/channels/telegram/reply-sender.ts`:
   `ReplySender.send(chatId, text)` wrapping `bot.telegram.sendMessage`;
   enforce Telegram per-message length limit (4096 chars) by truncating
   with an ellipsis at the safe boundary; map send failures to
@@ -291,7 +291,7 @@ is the entire user-visible MVP.
   retried in this feature). `TELEGRAM_AUDIO_DOWNLOAD_FAILED` is reserved
   for the future voice feature's inbound audio fetches per the
   constitution's Error Taxonomy and MUST NOT be used here.
-- [ ] T044 [US1] Implement `src/channels/telegram/telegram.adapter.ts`
+- [X] T044 [US1] Implement `src/channels/telegram/telegram.adapter.ts`
   text-message handler: extract `chatId`, `telegramUserId`,
   `telegramMessageId`, `rawText`; upsert user via `UsersRepository`;
   call `normalizeText`; on `"empty"` send the empty-prompt user message;
@@ -300,13 +300,13 @@ is the entire user-visible MVP.
   (on error); persist `updateLastSeenAndLanguageHint`; emit one
   sanitized log line per the "Logging projection" table in
   `data-model.md`. Depends on T022, T032, T033, T043, T018.
-- [ ] T045 [US1] Implement `src/app/bootstrap.ts`: composition root that
+- [X] T045 [US1] Implement `src/app/bootstrap.ts`: composition root that
   loads `Config`, builds logger, opens database, runs migrations,
   constructs `UsersRepository`, `OpenAiClient`, `OpenAiService`,
   `PluginRegistry` (empty), `AssistantService`, `TelegramBot`,
   `ReplySender`, and wires the text-message handler from T044. Returns
   `{ start, stop }`.
-- [ ] T046 [US1] Implement `src/app/server.ts` entrypoint: calls
+- [X] T046 [US1] Implement `src/app/server.ts` entrypoint: calls
   `bootstrap()`, awaits `start()` (which calls `bot.launch()` in
   long-polling mode), registers `SIGINT` + `SIGTERM` to call `stop()`
   (which calls `bot.stop("SIGTERM")` and closes the SQLite connection),
@@ -332,17 +332,17 @@ text.
 
 ### Tests for User Story 2
 
-- [ ] T047 [P] [US2] Unit test `tests/unit/error-codes.test.ts`:
+- [X] T047 [P] [US2] Unit test `tests/unit/error-codes.test.ts`:
   `AppError` carries `errorCode` and `userMessage`;
   `getUserMessage(errorCode, lang)` returns non-empty RU and EN copies for
   every code in the contract table.
-- [ ] T048 [P] [US2] Integration test
+- [X] T048 [P] [US2] Integration test
   `tests/integration/unavailable-openai.test.ts`: mocked OpenAI throws a
   `429` (and a separate case: a `503`) → `handleInput` returns
   `kind: "error"`, `errorCode: "PROVIDER_UNAVAILABLE"`; Telegram adapter
   sends the RU fallback text; flow completes well within the 5 s
   **fast-fail** budget (SC-003).
-- [ ] T049 [P] [US2] Integration test
+- [X] T049 [P] [US2] Integration test
   `tests/integration/openai-timeout.test.ts`: mocked OpenAI never
   resolves (forcibly aborted by the configured timeout) → same
   `PROVIDER_UNAVAILABLE` outcome; log line shows latency close to the
@@ -350,12 +350,12 @@ text.
   `OPENAI_REQUEST_TIMEOUT_MS` (e.g. 100 ms) to keep wall-clock test
   duration low; asserts the total flow completes within timeout + 5 s
   **slow-fail** budget (SC-003a).
-- [ ] T050 [P] [US2] Integration test
+- [X] T050 [P] [US2] Integration test
   `tests/integration/openai-malformed-response.test.ts`: mocked OpenAI
   returns a response that fails the `chat-response.schema.ts` validation
   → `errorCode: "OPENAI_PARSE_ERROR"`; user-visible message is the
   parse-error copy from T032.
-- [ ] T051 [P] [US2] Unit test
+- [X] T051 [P] [US2] Unit test
   `tests/unit/logger-redaction.test.ts`: log lines containing fields
   named `text`, `body`, `userMessage`, `apiKey`, `token`, `secret`,
   `password`, `transcription` are emitted with those values replaced by
@@ -363,17 +363,17 @@ text.
 
 ### Implementation for User Story 2
 
-- [ ] T052 [US2] Audit `src/core/ai/openai.service.ts` and
+- [X] T052 [US2] Audit `src/core/ai/openai.service.ts` and
   `src/core/assistant/assistant.service.ts` to make sure every failure
   mode listed in `contracts/assistant-core.contract.md` (rate-limit,
   5xx, timeout, malformed response, unexpected throw) returns
   `kind: "error"` with the right `errorCode`; add the
   `AbortController` timeout wiring if T030 did not already.
-- [ ] T053 [US2] In `src/channels/telegram/telegram.adapter.ts`, wrap the
+- [X] T053 [US2] In `src/channels/telegram/telegram.adapter.ts`, wrap the
   end-to-end handler in a top-level try/catch that maps any uncaught
   throw to `errorCode: "UNKNOWN_ERROR"` and sends the matching
   `getUserMessage` reply; emits a sanitised log line. Depends on T044.
-- [ ] T054 [US2] In `src/core/assistant/user-messages.ts`, verify the RU
+- [X] T054 [US2] In `src/core/assistant/user-messages.ts`, verify the RU
   and EN copies for `PROVIDER_UNAVAILABLE`, `OPENAI_PARSE_ERROR`,
   `UNKNOWN_ERROR`, `VALIDATION_ERROR` match the contract table
   word-for-word; fix drift if any.
@@ -396,13 +396,13 @@ the process is still running afterwards (SC-007).
 
 ### Tests for User Story 3
 
-- [ ] T055 [P] [US3] Integration test
+- [X] T055 [P] [US3] Integration test
   `tests/integration/unsupported-inputs.test.ts`: for each of voice,
   photo, sticker, document, video, animation, poll, contact, location,
   simulate the corresponding Telegraf update and assert exactly one
   reply was sent with the unsupported-input copy; no OpenAI call was
   made; no crash.
-- [ ] T056 [P] [US3] Integration test
+- [X] T056 [P] [US3] Integration test
   `tests/integration/text-with-caption.test.ts`: simulate a photo
   update that carries a `caption` field with text → assert the text
   path runs normally on the caption and produces a reply, AND that
@@ -410,11 +410,11 @@ the process is still running afterwards (SC-007).
 
 ### Implementation for User Story 3
 
-- [ ] T057 [US3] In `src/core/assistant/user-messages.ts`, add key
+- [X] T057 [US3] In `src/core/assistant/user-messages.ts`, add key
   `UNSUPPORTED_INPUT_TYPE` with RU and EN copies. RU MUST hint that
   voice will be supported in a later feature (per `spec.md` US3
   acceptance scenario 1).
-- [ ] T058 [US3] In `src/channels/telegram/telegram.adapter.ts`, register
+- [X] T058 [US3] In `src/channels/telegram/telegram.adapter.ts`, register
   handlers for `voice`, `audio`, `photo`, `sticker`, `document`,
   `video`, `video_note`, `animation`, `poll`, `contact`, `location`,
   `dice`, `venue`. Each handler:
@@ -440,31 +440,31 @@ slice).
 and the constitution's Definition of Done, and prepare the repo for the
 next feature.
 
-- [ ] T059 [P] Implement `tests/integration/edge-cases.test.ts`:
+- [X] T059 [P] Implement `tests/integration/edge-cases.test.ts`:
   - empty whitespace-only message → one-line prompt within 1 s (SC-006),
     no OpenAI call;
   - 6000-character text → "please shorten" reply, no OpenAI call.
-- [ ] T060 [P] Update `README.md` at repository root: short orientation
+- [X] T060 [P] Update `README.md` at repository root: short orientation
   (one paragraph), pnpm script table (`dev`, `build`, `start`, `lint`,
   `typecheck`, `test`, `test:coverage`), pointer to
   `specs/001-telegram-text-intake/quickstart.md` for first-run setup, and
   the link to `.specify/memory/constitution.md`.
-- [ ] T061 [P] Add the production-mode flag to `src/core/logging/logger.ts`:
+- [X] T061 [P] Add the production-mode flag to `src/core/logging/logger.ts`:
   ensure `pino-pretty` is OFF when `NODE_ENV === "production"` and
   `LOG_BODIES` cannot be set to `true` in production (config validation
   rejects it).
-- [ ] T062 [P] Update `.env.example` and `src/app/config.ts` to include any
+- [X] T062 [P] Update `.env.example` and `src/app/config.ts` to include any
   env vars introduced during T028 (`OPENAI_REQUEST_TIMEOUT_MS`,
   `OPENAI_CHAT_MODEL`) and T015 (`LOG_LEVEL`, `LOG_BODIES`); ensure
   defaults match what the codebase actually uses.
-- [ ] T063 Run the full Definition of Done audit from
+- [X] T063 Run the full Definition of Done audit from
   `.specify/memory/constitution.md` ("Development Workflow & Quality
   Gates"): `pnpm typecheck` passes, `pnpm lint` passes, `pnpm test`
   passes; manually walk the `quickstart.md` "Manual smoke checklist"
   end-to-end against a real Telegram bot; tick off every item in
   `specs/001-telegram-text-intake/checklists/requirements.md` that this
   implementation now satisfies.
-- [ ] T064 [P] Record any follow-ups for the next feature in
+- [X] T064 [P] Record any follow-ups for the next feature in
   `specs/001-telegram-text-intake/notes.md` (e.g. "voice path stub
   ready for next feature", "MCP client stub will be replaced when first
   plugin lands"); commit the file alongside the implementation.

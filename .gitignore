@@ -24,3 +24,8 @@ pnpm-debug.log*
 
 tmp/
 temp/
+
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
