@@ -189,8 +189,17 @@ responses.
   reply) in under 5 seconds under normal load.
 - **SC-002**: 100% of text messages received result in a textual reply or a textual
   short error — no silent drops, no infinite hangs.
-- **SC-003**: 100% of failure-mode replies (downstream unavailable, timeout, oversize,
-  empty input) are delivered to the user within 5 seconds of message receipt.
+- **SC-003**: 100% of *fast-fail* replies (downstream unavailable detected via HTTP
+  4xx/5xx, network unreachable, oversize input, empty input, malformed provider
+  response) are delivered to the user within 5 seconds of message receipt.
+- **SC-003a**: 100% of *slow-fail* replies (upstream provider request timeout) are
+  delivered to the user within the configured provider-request timeout plus a
+  5-second processing budget. With the default timeout of 25 seconds this means
+  within 30 seconds of message receipt. Rationale: a healthy `gpt-4o-mini` call
+  normally completes within 1–4 seconds; the timeout exists only as a safety net
+  for pathological hangs, and forcing a 5-second hard cap on the call itself
+  would cause excessive false-positive timeouts on legitimate slow responses
+  (analyzed in `research.md` §14).
 - **SC-004**: 0 log entries (sampled across a 24-hour soak run) contain raw message
   bodies, raw reply bodies, secrets, OAuth tokens, or provider stack traces.
 - **SC-005**: A first-time Telegram user can send their first useful message and get a

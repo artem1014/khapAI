@@ -44,8 +44,11 @@ machine for the MVP; container deployment is out of scope for this feature)
 only user interface); no separate API server (Telegram long-polling is outbound-
 initiated)
 **Performance Goals**: P95 user-visible reply latency under 5 seconds for normal
-operation (SC-001); P95 failure-mode reply under 5 seconds (SC-003); empty-input
-rejection under 1 second (SC-006); CI test suite under 30 seconds
+operation (SC-001); P95 fast-fail reply under 5 seconds (SC-003, covers 4xx/5xx,
+network unreachable, validation/empty/oversize, schema-parse failure);
+slow-fail reply (upstream timeout) within `OPENAI_REQUEST_TIMEOUT_MS` + 5 s
+processing budget — default 30 s (SC-003a); empty-input rejection under 1 second
+(SC-006); CI test suite under 30 seconds
 **Constraints**: Stateless across messages (no multi-turn memory in this feature);
 single Node process; no inbound HTTP server; outbound network access required to
 Telegram Bot API and OpenAI API; logs MUST NOT contain message bodies or secrets

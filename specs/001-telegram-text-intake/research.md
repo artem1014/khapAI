@@ -172,3 +172,36 @@ spec — all ambiguities were resolved in the spec's Assumptions section.
   - `msw` / `nock` HTTP-level mocks — useful when we want to assert exact
     request shape against the provider API; revisit when contract drift
     becomes a real risk. For US1–US3 we are testing behaviour, not wire format.
+
+## 14. Provider request timeout and fast-fail / slow-fail split
+
+- **Decision**: `OPENAI_REQUEST_TIMEOUT_MS` defaults to **25 000 ms** and is
+  exposed via `AbortController` per request. Failure-mode latency is split
+  in `spec.md` into two targets:
+  - **fast-fail** (SC-003): 5 s for HTTP 4xx/5xx, network unreachable,
+    schema-parse errors, empty/oversize rejections — these are detected
+    immediately, so the budget fits comfortably inside Telegram's own
+    response budget.
+  - **slow-fail** (SC-003a): `OPENAI_REQUEST_TIMEOUT_MS` + 5 s — currently
+    30 s with the default timeout — for genuine upstream hangs, where we
+    must wait for the abort to fire before we can compose the fallback
+    reply.
+- **Rationale**: a healthy `gpt-4o-mini` call typically completes in 1–4
+  seconds, but the long tail (model warm-up, transient OpenAI slowdowns)
+  can stretch to 10–20 seconds without being a true failure. Setting a
+  hard 5-second timeout on the call itself would manufacture false-positive
+  timeouts, hurt SC-001 (P95 success latency), and over-fire
+  `PROVIDER_UNAVAILABLE` fallbacks for normal traffic. Splitting the
+  failure budget keeps fast errors fast (better UX) while admitting that
+  a hung upstream call cannot deliver a fallback before the timeout
+  itself elapses.
+- **Alternatives considered**:
+  - Single 5 s timeout on the call — rejected (causes false positives on
+    normal slow responses; degrades SC-001).
+  - Single 30 s failure budget for everything — rejected (lets fast errors
+    feel sluggish; weakens the SC-003 promise).
+  - Streaming + early cancellation — overkill for this feature; revisit
+    when conversational streaming becomes a product requirement.
+- **Implementation tasks**: T028 (centralised timeout), T030 (fast-fail vs
+  slow-fail mapping in the OpenAI service), T048 (fast-fail integration
+  test), T049 (slow-fail integration test).

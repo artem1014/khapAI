@@ -57,17 +57,25 @@ equivalents (selected based on `replyLanguage` derived from input detection).
 
 Given a valid `NormalizedUserInput` with `inputType: "text"`:
 
-1. The function MUST return within the timeout defined in `config.ts`
-   (default 25 s, well under SC-001's 5 s soft target for normal completion).
-2. On a normal successful chat completion, the function MUST return
-   `kind: "ok"` with a non-empty `text` and a `replyLanguage` consistent with
-   the input's detected language.
-3. On any downstream failure the function MUST return `kind: "error"` with a
-   normalized `errorCode` from the table above and a non-empty `userMessage`.
-4. `text` and `userMessage` MUST be safe to send directly to the user — no
-   embedded provider names, stack traces, request IDs, or secrets.
-5. The function MUST NOT log `input.text`, `text`, or `userMessage` to the
-   logger; it MAY log the projection listed in `data-model.md` under
+1. The function MUST resolve within the configured upstream timeout
+   (`OPENAI_REQUEST_TIMEOUT_MS`, default 25 s) plus a small processing
+   margin. This bounds the **slow-fail** latency (SC-003a): a hung
+   upstream call cannot defer a fallback past the configured timeout
+   plus a 5 s processing budget. Normal successful completions are
+   expected in 1–4 s (well under SC-001's 5 s P95 target).
+2. Fast-fail paths — HTTP 4xx/5xx, network unreachable, schema-parse
+   failure — MUST resolve within the SC-003 5 s budget; they do not
+   wait for the timeout.
+3. On a normal successful chat completion, the function MUST return
+   `kind: "ok"` with a non-empty `text` and a `replyLanguage` consistent
+   with the input's detected language.
+4. On any downstream failure the function MUST return `kind: "error"`
+   with a normalized `errorCode` from the table above and a non-empty
+   `userMessage`.
+5. `text` and `userMessage` MUST be safe to send directly to the user —
+   no embedded provider names, stack traces, request IDs, or secrets.
+6. The function MUST NOT log `input.text`, `text`, or `userMessage` to
+   the logger; it MAY log the projection listed in `data-model.md` under
    "Logging projection".
 
 ## Out of scope for this feature

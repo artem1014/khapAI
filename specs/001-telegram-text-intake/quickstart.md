@@ -111,11 +111,21 @@ OPENAI_API_KEY=sk-invalid pnpm dev
 
 1. Send any text message.
    - Expected reply (Russian default): `Сервис ассистента сейчас недоступен. Попробуй ещё раз через минуту.`
-   - The reply MUST arrive within 5 seconds of sending.
+   - The reply MUST arrive within 5 seconds of sending — invalid API key
+     produces an immediate HTTP 401 from OpenAI, which is a *fast-fail*
+     path (SC-003).
    - The reply MUST NOT contain a stack trace, the literal API key, or any
      OpenAI error message.
-2. Stop the bot. Restore the real `OPENAI_API_KEY`. Restart with `pnpm dev`.
-3. Send the same message again.
+2. (Optional — slow-fail smoke) Stop the bot. Temporarily set
+   `OPENAI_REQUEST_TIMEOUT_MS=1500` and an unreachable upstream
+   (e.g. block egress, or point the SDK at a black-hole host) and restart.
+   Send a message.
+   - Expected: same fallback Russian message arrives within roughly
+     `OPENAI_REQUEST_TIMEOUT_MS + 5 s` (so ~6–7 s with the small timeout
+     above). This is the *slow-fail* path (SC-003a).
+3. Stop the bot. Restore the real `OPENAI_API_KEY` and drop the temporary
+   timeout override. Restart with `pnpm dev`.
+4. Send the same message again.
    - Expected: normal reply works again — no manual cleanup needed.
 
 ### US3 — Polite handling of unsupported input types (P3)
