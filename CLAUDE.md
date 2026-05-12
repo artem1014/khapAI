@@ -9,6 +9,10 @@ If a user request conflicts with the constitution, surface the conflict before
 implementing.
 
 <!-- SPECKIT START -->
-For additional context about technologies to be used, project structure,
-shell commands, and other important information, read the current plan
+Current feature plan: `specs/001-telegram-text-intake/plan.md`
+
+Read this file (and its siblings under `specs/001-telegram-text-intake/`:
+`research.md`, `data-model.md`, `contracts/`, `quickstart.md`) for the
+active feature's technologies, project structure, design decisions,
+and entity model.
 <!-- SPECKIT END -->
